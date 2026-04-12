@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B+ Tree Student Index (Order 3)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="layout">
+    <section class="panel controls">
+      <h1>B+ Tree Student Index (Order 3)</h1>
+      <p class="muted">MSSV tree -> (block, offset), Name tree -> list of (block, offset).</p>
+      <p id="assumptionText" class="muted"></p>
+
+      <h2>Add Record</h2>
+      <label for="mssvInput">MSSV (number)</label>
+      <input id="mssvInput" type="number" placeholder="1001" />
+
+      <label for="nameInput">Ho va ten</label>
+      <input id="nameInput" type="text" placeholder="Nguyen Van A" />
+
+      <label for="genderInput">Gioi tinh</label>
+      <select id="genderInput">
+        <option>Nam</option>
+        <option>Nu</option>
+        <option>Khac</option>
+      </select>
+
+      <h2>MSSV Operation</h2>
+      <label for="mssvOperationSelect">Operation</label>
+      <select id="mssvOperationSelect">
+        <option>Insert</option>
+        <option>Delete</option>
+        <option>Search</option>
+      </select>
+      <div class="actions one-col">
+        <button id="runMssvOpBtn" class="btn btn-primary">Execute MSSV Operation</button>
+      </div>
+
+      <label for="searchNameInput">Search Ho va ten (records)</label>
+      <input id="searchNameInput" type="text" placeholder="Nguyen" />
+      <div class="actions two-col">
+        <button id="searchNameBtn" class="btn btn-nav">Search Ho va ten</button>
+        <button id="clearNameSearchBtn" class="btn btn-reset">Clear</button>
+      </div>
+
+      <div class="actions two-col">
+        <button id="resetBtn" class="btn btn-reset">Reset Tree</button>
+        <button id="loadSampleBtn" class="btn btn-primary">Load Sample</button>
+      </div>
+
+      <div class="step-nav">
+        <button id="prevBtn" class="btn btn-nav">Previous</button>
+        <button id="nextBtn" class="btn btn-nav">Next</button>
+      </div>
+
+      <div id="stepCounter" class="status">No active steps.</div>
+      <div id="stepTitle" class="status">Action: -</div>
+      <div id="stepDescription" class="status">Explanation will appear here.</div>
+
+      <h2>Pseudocode</h2>
+      <div id="pseudocode" class="pseudocode"></div>
+    </section>
+
+    <section class="panel visual">
+      <div class="tree-head">
+        <h3>Index Trees</h3>
+        <div class="table-tabs">
+          <button id="treeTabMssvBtn" class="tab-btn active">MSSV Tree</button>
+          <button id="treeTabNameBtn" class="tab-btn">Name Tree</button>
+        </div>
+      </div>
+      <svg id="treeSvg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid meet"></svg>
+
+      <div class="records-wrap">
+        <div class="records-head">
+          <h3>Records</h3>
+          <div class="table-tabs">
+            <button id="tabAllBtn" class="tab-btn active">All Records</button>
+            <button id="tabSearchBtn" class="tab-btn">Search Results</button>
+            <button id="tabMssvIndexBtn" class="tab-btn">MSSV Index</button>
+          </div>
+        </div>
+        <div class="records-table-wrap">
+          <table class="records-table">
+            <thead id="recordsThead">
+              <tr>
+                <th>MSSV</th>
+                <th>Ho va ten</th>
+                <th>Gioi tinh</th>
+              </tr>
+            </thead>
+            <tbody id="recordsTbody"></tbody>
+          </table>
+        </div>
+
+        <div class="records-head name-index-head">
+          <h3>Name Index</h3>
+        </div>
+        <div class="records-table-wrap">
+          <table class="records-table">
+            <thead>
+              <tr>
+                <th>normalized_name / original_name</th>
+                <th>(Block, Offset) List</th>
+              </tr>
+            </thead>
+            <tbody id="nameIndexTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="js/bplustree.js"></script>
+  <script src="js/visual.js"></script>
+</body>
+</html>
